@@ -1,123 +1,166 @@
 # SplitSheet
 
-**An offline-first, zero-permission open-source Android expense splitter combining Notion-style tabular clarity with Apple HIG calm.**
+<p align="center">
+  <strong>The offline-first, zero-permission expense splitter for Android.</strong><br>
+  Combines Notion-style spreadsheet clarity with Apple HIG calm. Zero ads, zero accounts, zero cloud servers.
+</p>
 
-![Platform](https://img.shields.io/badge/Android-API%2026%2B-137333?style=flat-square)
-![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-007AFF?style=flat-square)
-![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-1D1D1F?style=flat-square)
-![Network](https://img.shields.io/badge/Internet%20Permission-None-166534?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-6E6E73?style=flat-square)
+<p align="center">
+  <a href="https://github.com/aarush-ships/SplitSheet/releases/latest">
+    <img src="https://img.shields.io/badge/⬇️_Download-Latest_APK_(v1.0.0)-2ea44f?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Android_API_26+-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+" />
+  <img src="https://img.shields.io/badge/Language-Kotlin_2.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/UI-Jetpack_Compose_Material_3-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
+  <img src="https://img.shields.io/badge/Internet_Permission-None_(100%25_Private)-166534?style=flat-square" alt="Zero Internet" />
+  <img src="https://img.shields.io/badge/Release-v1.0.0-blue?style=flat-square" alt="Release v1.0.0" />
+  <img src="https://img.shields.io/badge/License-MIT-6E6E73?style=flat-square" alt="License" />
+</p>
 
 ---
 
-## Screenshots
+## 📌 Pinned APK Download
 
-| Light Mode · Notion Ledger | Dark Mode · Floating Bulk Actions | Smart Settle-Up · UPI QR | Expense Inspector · Itemized Split |
+| Version | Package | Target | Download Link |
+| :--- | :--- | :--- | :--- |
+| **v1.0.0 (Latest)** | `SplitSheet-v1.0.0.apk` (~18 MB) | Android 8.0+ (API 26+) | [📥 **Direct APK Download**](https://github.com/aarush-ships/SplitSheet/releases/latest/download/SplitSheet-v1.0.0.apk) · [Release Page](https://github.com/aarush-ships/SplitSheet/releases/tag/v1.0.0) |
+
+> **Installation note:** Download the `.apk` file to your Android phone, tap it to install, and allow *"Install unknown apps"* if prompted by your browser or file manager. SplitSheet asks for **no internet permissions** and **no storage permissions**—your data never leaves your phone.
+
+---
+
+## 💡 What is SplitSheet?
+
+Most bill-splitting apps force an awkward trade-off:
+- **Commercial apps (like Splitwise)** paywall basic features behind subscriptions, show ads, and force every friend to create an account.
+- **Spreadsheets** are great for tabular clarity, but cumbersome on mobile screens when you want to settle up quickly.
+
+**SplitSheet gives you the best of both worlds:**
+1. **Spreadsheet speed:** A clean, Notion-style table where you can see every expense, category, payer, and share at a single glance.
+2. **Effortless settling:** Smart debt simplification calculates the fewest possible payments, and one tap generates an on-screen UPI QR code or WhatsApp summary.
+3. **100% Private & Offline:** Zero login, zero tracking, zero cloud dependencies. It works on flights, road trips, and anywhere without cell reception.
+
+---
+
+## 📱 App Preview
+
+| Light Mode Ledger | Dark Mode & Quick Actions | Settle Up & UPI QR | Itemized Split Inspector |
 | :---: | :---: | :---: | :---: |
-| ![Light Mode Ledger](docs/screenshots/01-ledger-light.png) | ![Dark Mode Bulk Bar](docs/screenshots/02-ledger-dark.png) | ![Settle Up & UPI QR](docs/screenshots/03-settle-upi-qr.png) | ![Expense Inspector](docs/screenshots/04-inspector-itemized.png) |
+| <img src="docs/screenshots/01-ledger-light.png" width="220" alt="Light Mode Ledger" /> | <img src="docs/screenshots/02-ledger-dark.png" width="220" alt="Dark Mode Ledger" /> | <img src="docs/screenshots/03-settle-upi-qr.png" width="220" alt="Settle Up UPI QR" /> | <img src="docs/screenshots/04-inspector-itemized.png" width="220" alt="Itemized Inspector" /> |
+| *Clean Notion-style grid with sticky titles* | *Batch actions, category filters, dark mode* | *One-tap UPI deep link or Level-H QR* | *Line-by-line item split with tax/tip* |
 
 ---
 
-## Why SplitSheet
+## ✨ Key Features
 
-Most expense splitters force an awkward trade-off:
-- Commercial apps (like Splitwise) paywall daily entries, itemized receipts, and basic trip workflows behind subscriptions and ad cooldowns.
-- Existing open-source alternatives rely on traditional form-and-card lists and require Docker + PostgreSQL servers just to get started.
+### 📊 Notion-Style Tabular Ledger
+- **Frozen column:** Keep expense names locked in view while horizontally scrolling through Payer, Category, Split Rule, and Status.
+- **Inline editing:** Tap any cell (category, payer, status) to change it directly without opening extra screens.
+- **Visual balance bar:** A subtle header rail shows group settlement progress in real time.
+- **Floating bulk actions:** Select multiple expenses to batch-mark as Settled, change categories, or delete with a 25-step Undo stack.
 
-**SplitSheet** opens straight into a working, local-first tabular ledger on Android—zero accounts, zero cloud servers, zero daily caps, and zero internet or storage permissions.
+### 🧮 5 Flexible Split Modes
+1. **Equal:** Splits the total evenly among group members.
+2. **Exact:** Assign specific amounts to each person with live remaining delta calculations.
+3. **Percentage:** Split by customized percentages (must total 100%).
+4. **Shares / Ratios:** Split by ratios (e.g., 2:1 or custom weights).
+5. **100% IOU:** One person owes the entire amount to another.
+- **Itemized receipt splitting:** Break down restaurant bills line-by-line with proportional GST/tax and tip allocation.
 
----
+### ⚡ Smart Settlement & UPI Integration
+- **Min-Cash-Flow algorithm:** Automatically resolves multi-person debt loops into the smallest number of direct transfers.
+- **Instant UPI payments:** Tap to launch installed UPI apps (`upi://pay` intent for GPay, PhonePe, Paytm, etc.).
+- **Level-H QR code:** Generates a high-contrast on-screen QR code so friends can scan and pay directly phone-to-phone.
+- **WhatsApp summary:** One-tap export to share formatted settlement summaries with your group chat.
 
-## Core Features
-
-### Notion-Style Tabular Ledger × Apple HIG
-- **Spacious, scannable grid:** `54dp` rows, `14dp` horizontal cell padding, crisp `0.5dp`/`1dp` hairline dividers, and strict tabular numerals (`tnum`) so currency digits align vertically.
-- **Sticky left column + synced horizontal scroll:** Keep the expense title, checkbox, and pin toggle anchored while smoothly scrolling through Date, Category, Paid By, Split Rule, Amount, Status, and optional toggleable columns (`Notes`, `Payment Method`, `Your Net Impact`).
-- **Signature `2dp` Split-Proportion Hairline:** A quiet `2dp` proportional rail embedded along the sticky table header seam showing ledger balance progress at a glance.
-- **WCAG AA ≥ 4.5:1 Semantic Color Pills:** Soft-tinted Light and Dark pill palettes across 6 statuses (`Settled`, `Pending`, `Partial`, `Flagged`, `Reimbursable`, `Waived`), 5 split modes, 8 categories, and 8 member avatar rings.
-
-### Fast Input, Marking & Bulk Actions
-- **Calm 3-Card Bento Header:** Plain-English Net Balance + `Settle Up` button, Monthly Shared Spend + Your Share, and clickable `Pending` / `Flagged` filter pills.
-- **Natural-Language Quick-Add:** Type `"Dinner 1240 by Riya 50/50 #dining"` or `"Airport cab ₹420 iou Sam #travel"` with live-parsed preview chips and 1-tap recurring templates.
-- **Inline Cell Editing:** Tap any Category, Payer, Split Rule, or Status pill directly in the table to update it without leaving the ledger.
-- **Floating Bulk-Action Bar + Multi-Step Undo:** Long-press or multi-select rows to batch-mark Settled, change Category, Flag, Settle Selected, or Delete with an in-memory 25-step Undo stack.
-
-### Deterministic Math, Itemized Receipts & Smart Settle-Up
-- **Integer Minor-Unit Arithmetic:** All money is stored as `Long` minor units (paise/cents) with deterministic largest-remainder rounding—zero floating-point penny drift.
-- **5 Split Modes + Itemized Line-Splitting:** Equal, Exact (with live remaining delta), Percent, Shares/Ratios (`2:1`), `100% IOU`, plus per-line itemized receipt splitting with proportional GST/tax and tip proration.
-- **Min-Cash-Flow Debt Simplification:** Computes balances dynamically from expenses and settlements (never stale cached balance tables) and minimizes transfers across 2–8 members.
-- **UPI Deep Link + Level-H QR + WhatsApp Summary:** Launches `upi://pay` intents safely, renders a crisp on-screen Level-H QR code fallback, and copies a clean WhatsApp-ready settlement breakdown. Never auto-marks paid on intent launch.
-- **Zero-Permission Media & Backups:** Receipt photos use Android 13–15 Photo Picker (`PickVisualMedia`) copied as WebP into app-private `filesDir/receipts/`. Export/restore `.json`, `.csv`, and Notion-ready `.md` tables via Storage Access Framework (`"wt"` truncate mode).
+### 🔒 Zero Permissions & Local Storage
+- **Manifest cleanliness:** Absolutely **no** `android.permission.INTERNET`.
+- **Private local database:** Powered by SQLite & Room, keeping all records securely on-device.
+- **Open exports:** Backup and export anytime to `.json`, `.csv`, or formatted `.md` via Android's native file picker.
 
 ---
 
-## Building the APK
+## 🥊 SplitSheet vs. Alternatives
+
+| Feature | SplitSheet | Splitwise (Free) | Excel / Google Sheets |
+| :--- | :---: | :---: | :---: |
+| **Price & Ads** | **100% Free, No Ads** | Subscription push, Ads | Free |
+| **Accounts Required** | **None** | Mandatory for everyone | Google/Microsoft account |
+| **Internet Required** | **No (0 permissions)** | Yes | Yes (for sync) |
+| **UI Format** | **Tabular Grid + Mobile-first** | Feed / Card list | Raw desktop table |
+| **UPI QR & Deep Link** | **Built-in** | Manual copy-paste | None |
+| **Debt Simplification** | **Automatic** | Behind paywall / limited | Complex formulas required |
+| **Data Ownership** | **On your device (JSON/CSV export)** | Cloud locked | Drive / Cloud |
+
+---
+
+## 🛠️ Building from Source
+
+If you prefer building the APK yourself:
 
 ### Prerequisites
 - **JDK 17**
-- **Android SDK** (API 35, `minSdk` 26+)
-- Android Studio Ladybug+ or Gradle CLI
+- **Android SDK** (API 35 target, `minSdk` 26+)
+- **Android Studio Ladybug+** or Gradle CLI
 
-### Build & Test Locally
-
+### Build Steps
 ```bash
-# 1. Run the JUnit 4 engine test suite
+# 1. Clone the repository
+git clone https://github.com/aarush-ships/SplitSheet.git
+cd SplitSheet
+
+# 2. Run unit tests
 ./gradlew testDebugUnitTest
 
-# 2. Assemble the runnable debug APK
+# 3. Assemble runnable debug APK
 ./gradlew assembleDebug
 ```
 
-Your compiled APK is output to:
-
+The output APK will be generated at:
 ```text
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-### Automatic APK Build via GitHub Actions
-Push this repository to GitHub and `.github/workflows/build-apk.yml` automatically runs `./gradlew testDebugUnitTest assembleDebug` on every push/PR and uploads `splitsheet-debug-apk` as a downloadable workflow artifact.
-
 ---
 
-## Project Structure
+## 🏗️ Architecture & Project Structure
+
+SplitSheet follows Clean Architecture principles with Jetpack Compose Material 3 and Room:
 
 ```text
 SplitSheet/
-├── .github/workflows/build-apk.yml        # Automated test + debug APK CI
-├── docs/screenshots/                      # Light, Dark, Settle-Up/QR, Inspector previews
-├── gradle/libs.versions.toml              # Centralized dependency catalog
-├── app/src/main/
-│   ├── AndroidManifest.xml                # Zero INTERNET / storage permissions + UPI <queries>
-│   └── java/com/splitsheet/app/
-│       ├── MainActivity.kt                # Edge-to-edge Compose host
-│       ├── model/Models.kt                # Pure Kotlin models & Long minor-unit CurrencyCode
-│       ├── data/                          # Room 2.6.1 (KSP), DAOs, DataStore PrefsStore, SeedData
-│       ├── engine/                        # Pure JVM-testable Split, Settlement, QuickParse, Export, UPI engines
-│       └── ui/
-│           ├── UiState.kt                 # Unidirectional UI state
-│           ├── SplitSheetViewModel.kt     # Reactive Room Flows + 25-step Undo stack
-│           ├── SplitSheetApp.kt           # Main scaffold & tab wiring
-│           ├── theme/                     # Apple HIG Light/Dark Tokens & Typography (tnum)
-│           ├── components/                # BentoHeader, NotionExpenseTable, QuickAddBar, Pickers, BulkBar
-│           └── sheets/                    # ExpenseInspectorSheet, SettleUpSheet, SettingsAndBackupSheet
-└── app/src/test/java/com/splitsheet/app/engine/
-    ├── SplitEngineTest.kt
-    ├── SettlementEngineTest.kt
-    ├── QuickParseEngineTest.kt
-    ├── ExportEngineTest.kt
-    └── UpiEngineTest.kt
+├── .github/workflows/
+│   └── build-apk.yml          # Automated CI: tests, debug build, and release upload
+├── docs/screenshots/          # High-resolution screenshots
+├── gradle/libs.versions.toml  # Centralized dependency catalog
+└── app/src/main/
+    ├── AndroidManifest.xml    # Zero INTERNET permissions + UPI query declarations
+    └── java/com/splitsheet/app/
+        ├── MainActivity.kt    # Edge-to-edge Jetpack Compose host
+        ├── model/             # Immutable data models & minor-unit currency logic
+        ├── data/              # Room database (Room 2.6.1), DAOs, DataStore prefs
+        ├── engine/            # Pure JVM engines (Splits, Settlement, QuickParse, UPI)
+        └── ui/                # UI Layer
+            ├── theme/         # Apple HIG & Notion design tokens
+            ├── components/    # BentoHeader, NotionExpenseTable, QuickAddBar
+            └── sheets/        # ExpenseInspectorSheet, SettleUpSheet, SettingsSheet
 ```
 
 ---
 
-## Documentation
+## 📚 Technical Documentation
 
-- [`DESIGN.md`](DESIGN.md) — Locked Atelier v3.1 + Hallmark visual design system & WCAG contrast tables
-- [`ARCHITECTURE.md`](ARCHITECTURE.md) — Package map, integer minor-unit math, and zero-permission Android storage flows
-- [`SECURITY.md`](SECURITY.md) — Offline isolation, UPI URI encoding safety, and strict JSON backup validation
-- [`AUDIT_REPORT.md`](AUDIT_REPORT.md) — Debloat Code, Hallmark, and Atelier v3.1 verification scorecard
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) — Anti-bloat Kotlin style & PR checklist
+- [`DESIGN.md`](DESIGN.md) — Visual design tokens, spacing rules, and WCAG contrast ratios.
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — Integer minor-unit math and zero-permission storage architecture.
+- [`SECURITY.md`](SECURITY.md) — Offline boundary guarantees and UPI URI sanitization specs.
+- [`AUDIT_REPORT.md`](AUDIT_REPORT.md) — Code audit, Hallmark verification, and performance checklist.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — Development guidelines and PR checklist.
 
-## License
+---
 
-Licensed under the [MIT License](LICENSE).
+## 📄 License
+
+SplitSheet is licensed under the [MIT License](LICENSE).
