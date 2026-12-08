@@ -1,9 +1,8 @@
 # SplitSheet
 
 <p align="center">
-  <strong>Offline-first, zero-permission expense splitting for Android.</strong><br>
-  Engineered with Notion-grade tabular clarity and Apple Human Interface Guidelines restraint.<br>
-  Zero advertisements. Zero account requirements. Zero telemetry.
+  <strong>Offline expense splitting for Android, laid out like a spreadsheet.</strong><br>
+  No ads, no account, no internet permission.
 </p>
 
 <p align="center">
@@ -17,15 +16,15 @@
   <img src="https://img.shields.io/badge/Language-Kotlin_2.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Language" />
   <img src="https://img.shields.io/badge/UI-Jetpack_Compose_Material_3-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white" alt="UI" />
   <img src="https://img.shields.io/badge/Network_Permission-None_(Isolated)-0969da?style=flat-square" alt="Network Permission: None" />
-  <img src="https://img.shields.io/badge/Build-Passing-2ea44f?style=flat-square" alt="Build Status" />
+  <a href="https://github.com/aarush-ships/SplitSheet/actions/workflows/build-apk.yml"><img src="https://img.shields.io/github/actions/workflow/status/aarush-ships/SplitSheet/build-apk.yml?style=flat-square&label=Build" alt="Build Status" /></a>
   <img src="https://img.shields.io/badge/License-MIT-57606a?style=flat-square" alt="License" />
 </p>
 
 ---
 
-## Binary Distribution
+## Download
 
-SplitSheet is distributed as a standalone APK verified through automated GitHub Actions CI builds.
+SplitSheet ships as a standalone APK, built by GitHub Actions.
 
 | Specification | Details |
 | :--- | :--- |
@@ -37,20 +36,20 @@ SplitSheet is distributed as a standalone APK verified through automated GitHub 
 | **SHA-256 Checksum** | `6a4ab482abd14a9d26808d6187aec9cb389380f24ad947f6eb7b0f2591afae81` |
 | **Downloads** | [Direct APK Download](https://github.com/aarush-ships/SplitSheet/releases/latest/download/SplitSheet-v1.0.0.apk) &middot; [Release Notes](https://github.com/aarush-ships/SplitSheet/releases/tag/v1.0.0) |
 
-> **Installation Guide:** Transfer or download the APK directly to an Android device. Open the package and approve "Install unknown apps" when prompted by the operating system. Because SplitSheet does not request network permissions, installation requires no trust delegation beyond local device verification.
+> **Installing:** Download the APK on your phone, open it, and allow "Install unknown apps" when Android asks.
 
 ---
 
 ## Overview
 
-Traditional expense splitters enforce severe compromises: commercial utilities gate core calculation workflows behind recurring subscriptions, inject full-screen advertisements, and harvest behavioral data. Conversely, spreadsheets offer full ownership and tabular clarity but suffer from poor ergonomic usability and manual math overhead on mobile devices.
+Most expense splitters want an account, show ads, or lock features behind a subscription. A shared spreadsheet avoids that, but doing the math on a phone is painful.
 
-SplitSheet resolves this disparity by delivering a desktop-class tabular ledger directly onto Android:
+SplitSheet sits in between: a spreadsheet-style ledger that does the math for you and never leaves your phone.
 
-1. **Tabular Density:** View descriptions, categories, payers, allocations, and settlement states simultaneously within a horizontally continuous ledger.
-2. **Deterministic Arithmetic:** All calculations operate over 64-bit integer minor units (paise/cents) to eliminate IEEE-754 floating-point drift.
-3. **Hardware Isolation:** The application manifest contains no `android.permission.INTERNET` declaration, preventing data exfiltration at the operating system level.
-4. **Frictionless Settlement:** Built-in graph-based debt simplification minimizes transaction count, dispatching payments via local UPI intents or high-contrast QR generation.
+1. **See everything in one table:** description, category, payer, split and status, side by side.
+2. **Exact math:** amounts are stored as whole paise/cents, so splits always add up to the total.
+3. **No internet permission:** the app can't send your data anywhere, because Android won't let it.
+4. **Settle up quickly:** it works out the fewest payments needed, then opens your UPI app or shows a QR code.
 
 ---
 
@@ -63,22 +62,21 @@ SplitSheet resolves this disparity by delivering a desktop-class tabular ledger 
 
 ---
 
-## Core Engineering Principles
+## How It Works
 
-### 1. Zero-Permission Security Boundary
-SplitSheet enforces privacy via OS-level sandbox isolation rather than policy promises:
+### 1. No permissions to worry about
 - The `AndroidManifest.xml` deliberately excludes `android.permission.INTERNET` and external storage permissions.
-- Media attachment imports utilize the platform visual media picker (`PickVisualMedia`), copying selected assets directly into isolated internal application storage.
-- Backup import and export workflows utilize Android's Storage Access Framework (`ACTION_CREATE_DOCUMENT`), avoiding legacy runtime storage permissions entirely.
+- Receipt photos come in through the system photo picker (`PickVisualMedia`) and are copied into the app's private storage.
+- Backups and exports use the system file picker (`ACTION_CREATE_DOCUMENT`), so no storage permission is needed.
 
-### 2. High-Density Tabular Ledger
-- **Frozen Anchor Column:** The primary expense identifier remains stationary while secondary attributes (Payer, Category, Split Type, Net Amount, Status) scroll horizontally.
-- **Inline Cell Editing:** Payer, category, and status pills accept direct tap input for in-place modifications without full-screen navigation transitions.
-- **Tabular Numerals:** Currency values use fixed-pitch numeric glyphs (`tnum`) to guarantee vertical decimal alignment across all rows.
-- **Transactional Undo:** A bounded 25-step in-memory command stack enables immediate reversal of bulk modifications, status changes, and deletions.
+### 2. The ledger
+- **Pinned first column:** the expense name stays put while the other columns scroll sideways.
+- **Edit in place:** tap a payer, category or status to change it without leaving the table.
+- **Aligned numbers:** amounts use tabular figures so decimals line up.
+- **Undo:** the last 25 edits, deletes and bulk changes can be undone.
 
-### 3. Comprehensive Split Engines
-The engine supports five foundational distribution models alongside line-item receipt breakdown:
+### 3. Split modes
+Five ways to split, plus itemized receipts:
 
 | Mode | Distribution Logic | Validation Constraint |
 | :--- | :--- | :--- |
@@ -89,22 +87,22 @@ The engine supports five foundational distribution models alongside line-item re
 | **100% IOU** | Direct individual liability. | Exactly one debtor and one creditor. |
 | **Itemized Receipt** | Sub-item assignment with proportional tax and tip. | Line subtotals and fees reconciled to invoice aggregate. |
 
-### 4. Min-Cash-Flow Debt Simplification
-Group ledgers frequently accumulate circular debt chains (e.g., A owes B, B owes C, C owes A). SplitSheet evaluates the entire net balance vector across participants and computes the minimal set of bilateral cash transfers required to clear all balances:
+### 4. Fewer payments to settle up
+Groups end up with debt loops (A owes B, B owes C, C owes A). SplitSheet nets everyone's balance and suggests a short list of payments that clears it:
 - Computes each participant's signed net balance: $B_i = \sum \text{Paid} - \sum \text{Owed}$.
 - Iteratively pairs the maximum creditor with the maximum debtor until all obligations reach zero.
 - Reduces an $N$-person settlement network from up to $\frac{N(N-1)}{2}$ transactions to at most $N-1$ direct transfers.
 
-### 5. Native Payment Integration
-- **UPI Deep Link Generation:** Constructs strict RFC-compliant `upi://pay` URIs to hand off transactions directly to installed banking and payment clients (Google Pay, PhonePe, Paytm, BHIM).
-- **Offline Level-H QR Rendering:** Generates on-device visual QR codes adhering to highest error correction standards, enabling peer-to-peer scanning in low-connectivity environments.
-- **Zero Intermediary Fees:** Payments execute peer-to-peer over the national rail without platform processing surcharges or payment gateway dependencies.
+### 5. Paying through UPI
+- **UPI links:** builds a `upi://pay` link that opens Google Pay, PhonePe, Paytm, BHIM or any other UPI app.
+- **QR codes:** draws the QR on the device, so it works without signal.
+- **No middleman:** money goes straight between people; SplitSheet never touches it.
 
 ---
 
-## Technical Comparison
+## Compared With Other Options
 
-| Architectural Dimension | SplitSheet | Commercial Splitters | Spreadsheet Solutions |
+| | SplitSheet | Commercial Splitters | Spreadsheet Solutions |
 | :--- | :--- | :--- | :--- |
 | **Licensing** | Open Source (MIT) | Proprietary | Proprietary / SaaS |
 | **Cost Model** | Free, No Ads | Subscription Tiers | Platform Fee |
@@ -155,7 +153,7 @@ SplitSheet/
 │   └── workflows/
 │       └── build-apk.yml          # GitHub Actions CI/CD pipeline
 ├── docs/
-│   └── screenshots/               # Architectural interface captures
+│   └── screenshots/               # README screenshots
 ├── gradle/
 │   └── libs.versions.toml         # Version catalog and dependency definitions
 └── app/
@@ -182,14 +180,13 @@ SplitSheet/
 
 ---
 
-## Technical Documentation
+## Docs
 
-Additional technical specifications are documented across the repository:
+More detail lives in these files:
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md) &mdash; Data flow, Room schema design, and concurrency model.
-- [`DESIGN.md`](DESIGN.md) &mdash; Apple HIG design tokens, spacing scales, and WCAG contrast conformance.
+- [`DESIGN.md`](DESIGN.md) &mdash; Colors, spacing and contrast targets.
 - [`SECURITY.md`](SECURITY.md) &mdash; Offline threat model and input sanitization specifications.
-- [`AUDIT_REPORT.md`](AUDIT_REPORT.md) &mdash; Static analysis results and code verification checklist.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) &mdash; Code conventions, test standards, and pull request guidelines.
 
 ---
