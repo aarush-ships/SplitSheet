@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="SplitSheet logo">
+  <rect width="512" height="512" rx="112" fill="#000000"/>
+  <rect x="112" y="128" width="288" height="256" rx="28" fill="none" stroke="#FFFFFF" stroke-width="24"/>
+  <path d="M112 213 H400 M112 299 H400 M224 128 V384" fill="none" stroke="#FFFFFF" stroke-width="20"/>
+  <path d="M236 384 L400 213 V356 C400 372 388 384 372 384 Z" fill="#FFFFFF"/>
+</svg>

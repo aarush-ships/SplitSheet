@@ -1,24 +1,20 @@
-# SplitSheet
+<p align="center"><img src="docs/logo.svg" width="112" height="112" alt="SplitSheet logo"></p>
+
+<h1 align="center">SplitSheet</h1>
+
+<p align="center"><strong>Offline expense splitting for Android, laid out like a spreadsheet. No ads, no account, no internet permission.</strong></p>
 
 <p align="center">
-  <strong>Offline expense splitting for Android, laid out like a spreadsheet.</strong><br>
-  No ads, no account, no internet permission.
+  <a href="https://github.com/aarush-ships/SplitSheet/actions/workflows/build-apk.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/aarush-ships/SplitSheet/build-apk.yml?branch=main&color=1D4ED8&style=flat-square&label=build"></a>
+  <a href="https://github.com/aarush-ships/SplitSheet/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/aarush-ships/SplitSheet?color=1D4ED8&style=flat-square&label=release"></a>
+  <img alt="Android 8.0+" src="https://img.shields.io/badge/android-8.0%2B-1D4ED8?style=flat-square">
+  <img alt="Kotlin" src="https://img.shields.io/badge/kotlin-Jetpack%20Compose-1D4ED8?style=flat-square">
+  <a href="#how-it-works"><img alt="No internet permission" src="https://img.shields.io/badge/internet%20permission-none-1D4ED8?style=flat-square"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1D4ED8?style=flat-square"></a>
+  <a href="https://github.com/aarush-ships/SplitSheet/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/aarush-ships/SplitSheet?color=1D4ED8&style=flat-square"></a>
 </p>
 
-<p align="center">
-  <a href="https://github.com/aarush-ships/SplitSheet/releases/latest">
-    <img src="https://img.shields.io/badge/Download_APK-v1.0.0-0969da?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" />
-  </a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Platform-Android_8.0+_(API_26+)-24292f?style=flat-square&logo=android&logoColor=white" alt="Platform" />
-  <img src="https://img.shields.io/badge/Language-Kotlin_2.0-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Language" />
-  <img src="https://img.shields.io/badge/UI-Jetpack_Compose_Material_3-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white" alt="UI" />
-  <img src="https://img.shields.io/badge/Network_Permission-None_(Isolated)-0969da?style=flat-square" alt="Network Permission: None" />
-  <a href="https://github.com/aarush-ships/SplitSheet/actions/workflows/build-apk.yml"><img src="https://img.shields.io/github/actions/workflow/status/aarush-ships/SplitSheet/build-apk.yml?style=flat-square&label=Build" alt="Build Status" /></a>
-  <img src="https://img.shields.io/badge/License-MIT-57606a?style=flat-square" alt="License" />
-</p>
+<p align="center"><a href="https://github.com/aarush-ships/SplitSheet/releases/latest">Download APK</a> · <a href="#interface-showcase">Screenshots</a> · <a href="#how-it-works">How it works</a> · <a href="#build-and-development">Build</a></p>
 
 ---
 
