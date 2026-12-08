@@ -11,7 +11,6 @@
   <img alt="Kotlin" src="https://img.shields.io/badge/kotlin-Jetpack%20Compose-1D4ED8?style=flat-square">
   <a href="#how-it-works"><img alt="No internet permission" src="https://img.shields.io/badge/internet%20permission-none-1D4ED8?style=flat-square"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-1D4ED8?style=flat-square"></a>
-  <a href="https://github.com/aarush-ships/SplitSheet/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/aarush-ships/SplitSheet?color=1D4ED8&style=flat-square"></a>
 </p>
 
 <p align="center"><a href="https://github.com/aarush-ships/SplitSheet/releases/latest">Download APK</a> · <a href="#interface-showcase">Screenshots</a> · <a href="#how-it-works">How it works</a> · <a href="#build-and-development">Build</a></p>
